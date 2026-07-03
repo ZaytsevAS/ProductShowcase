@@ -1,0 +1,57 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:ControlLibrary.Controls"
+        xmlns:vm="using:ProductShowcase.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="ProductShowcase.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="ProductShowcase">
+
+    <Design.DataContext>
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+
+    <StackPanel Orientation="Vertical" Spacing="4" HorizontalAlignment="Stretch">
+        <Grid Name="layoutGrid" ColumnDefinitions="Auto,*,Auto" RowDefinitions="*,Auto,*"
+              MaxWidth="760"
+              HorizontalAlignment="Stretch" Margin="0 16 0 0">
+            <Button Command="{Binding ElementName=MyCarousel, Path=Previous}" Grid.Column="0" Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Center" Padding="10,20" Margin="4">
+                <Path Name="leftArrow" Data="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z" Fill="Black"/>
+            </Button>
+            <controls:MyCarousel x:Name="MyCarousel" ItemsSource="{Binding Items}" SelectedIndex="{Binding SelectedIndex, Mode=TwoWay}" PageTransition="{Binding Transition}" Grid.Column="1" Grid.Row="1" Background="Transparent" Height="400" Focusable="True" >
+
+                <controls:MyCarousel.ItemTemplate>
+                    <DataTemplate DataType="vm:CarouselItemViewModel">
+                        <Border Margin="14,12" CornerRadius="18" ClipToBounds="True">
+                            <Grid>
+                                <Image Source="{Binding Image}" Stretch="Uniform"/>
+                                <Border Background="#80000000" VerticalAlignment="Bottom" Padding="12">
+                                    <TextBlock Text="{Binding Name}" Foreground="White" HorizontalAlignment="Center" FontWeight="SemiBold"/>
+                                </Border>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </controls:MyCarousel.ItemTemplate>
+
+            </controls:MyCarousel>
+
+            <Button Command="{Binding ElementName=MyCarousel, Path = Next}" Grid.Column="2" Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Center" Padding="10,20" Margin="4">
+                <Path Name="rightArrow" Data="M4,11V13H16L10.5,18.5L11.92,19.92L19.84,12L11.92,4.08L10.5,5.5L16,11H4Z" Fill="Black"/>
+            </Button>
+        </Grid>
+
+        <Separator Margin="0 8"/>
+
+        <StackPanel Orientation="Horizontal" Spacing="24" Margin="5 4" MaxWidth="580" HorizontalAlignment="Left">
+            <CheckBox IsChecked="{Binding ElementName=MyCarousel, Path=IsLooped, Mode=TwoWay}">Зациклюється</CheckBox>
+            <CheckBox Name="AdditionalTask" Command="{Binding AdditionalTask}" CommandParameter="{Binding ElementName=AdditionalTask, Path=IsChecked}">Додаткове завдання</CheckBox>
+        </StackPanel>
+
+        <Separator Margin="0 8"/>
+
+    </StackPanel>
+
+</Window>

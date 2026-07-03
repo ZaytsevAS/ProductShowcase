@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="README.md" />
+  </Folder>
+  <Project Path="ControlLibrary/ControlLibrary.csproj" />
+  <Project Path="ProductShowcase/ProductShowcase.csproj" />
+</Solution>
